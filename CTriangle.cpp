@@ -18,40 +18,20 @@ void CTriangle::Draw(Output* pOut) const
 }
 bool CTriangle::IsIncluded(int x , int y) const
 {
-	Point A = Corner1;
-	Point B = Corner2;
-	Point C = Corner3;
-	double AX = A.x;
-	double AY = A.y;
-	double BX = B.x;
-	double BY = B.y;
-	double CX = C.x;
-	double CY = C.y;
-	double PX = x;
-	double PY = y;
+	// the point is inside if it is on the same side of the three edges
+	int d1 = (Corner2.x - Corner1.x) * (y - Corner1.y) - (Corner2.y - Corner1.y) * (x - Corner1.x);
+	int d2 = (Corner3.x - Corner2.x) * (y - Corner2.y) - (Corner3.y - Corner2.y) * (x - Corner2.x);
+	int d3 = (Corner1.x - Corner3.x) * (y - Corner3.y) - (Corner1.y - Corner3.y) * (x - Corner3.x);
 
-	double BA_x = BX - AX;
-	double BA_y = BY - AY;	
-	double CA_x = CX - AX;
-	double CA_y = CY - AY;
-	double W1 = (AX * (CA_y)+(PY - AY) * (CA_x)-PX * (CA_y)) / ((BA_y) * (CA_x)-(BA_x) * (CA_y));
-	double W2 = (PY - AY - W1 * (BA_y)) / (CA_y);
-
-	if (W1 >= 0) {
-		if (W2 >= 0) {
-			if ((W1 + W2) <= 1) {
-				return true;
-			}
-		}
-	}
-
-	return false;
+	bool negative = (d1 < 0) || (d2 < 0) || (d3 < 0);
+	bool positive = (d1 > 0) || (d2 > 0) || (d3 > 0);
+	return !(negative && positive);
 }
 FigureName CTriangle::GetFigureName() const {
 	return TRIANGLE;
 }
 void CTriangle::PrintFigureInfo(Output* pOut) const {
 	string info = " This is a Triangle with corner 1 (" + to_string(Corner1.x) + ", " + to_string(Corner1.y) +
-		"), and corner2  (" + to_string(Corner2.x) + ", " + to_string(Corner2.y) + "), and corner3  (" + to_string(Corner3.x) + ", " + to_string(Corner3.y);
+		"), and corner2  (" + to_string(Corner2.x) + ", " + to_string(Corner2.y) + "), and corner3  (" + to_string(Corner3.x) + ", " + to_string(Corner3.y) + ")";
 	pOut->PrintMessage(info);
 }

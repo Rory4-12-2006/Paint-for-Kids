@@ -24,11 +24,6 @@ void AddCircleAction::ReadActionParameters()
 
 
 
-	CircleGfxInfo.isFilled = true;	//default is not filled
-	//get drawing, filling colors and pen width from the interface
-	//CircleGfxInfo.DrawClr = pOut->getCrntDrawColor();
-	//CircleGfxInfo.FillClr = pOut->getCrntFillColor();
-
 	pOut->ClearStatusBar();
 
 }

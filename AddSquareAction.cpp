@@ -22,11 +22,6 @@ void AddSquareAction::ReadActionParameters()
 	pOut->SetDrawColor(pIn, SquareGfxInfo);
 
 
-	SquareGfxInfo.isFilled = true;	//default is not filled
-	//get drawing, filling colors and pen width from the interface
-	//SquareGfxInfo.DrawClr = pOut->getCrntDrawColor();
-	//SquareGfxInfo.FillClr = pOut->getCrntFillColor();
-
 	pOut->ClearStatusBar();
 
 }

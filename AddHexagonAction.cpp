@@ -21,11 +21,6 @@ void AddHexagonAction::ReadActionParameters()
 	pIn->GetPointClicked(P1.x, P1.y);
 	pOut->SetDrawColor(pIn, HexagonGfxInfo);
 
-	HexagonGfxInfo.isFilled = true;	//default is not filled
-	//get drawing, filling colors and pen width from the interface
-	//HexagonGfxInfo.DrawClr = pOut->getCrntDrawColor();
-	//HexagonGfxInfo.FillClr = pOut->getCrntFillColor();
-
 	pOut->ClearStatusBar();
 
 }

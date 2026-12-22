@@ -351,9 +351,10 @@ void Output::SetDrawColor(Input* Pinput, GfxInfo& shapeinfo) {
 	else {
 		PrintMessage("The selected color can't be applied. The color of the shape will be unfilled ");
 		shapeinfo.isFilled = false;
-
-
+		shapeinfo.FillClr = UI.FillColor;
 	}
+	shapeinfo.DrawClr = UI.DrawColor;
+	shapeinfo.BorderWdth = UI.PenWidth;
 
 }
 Output::~Output()

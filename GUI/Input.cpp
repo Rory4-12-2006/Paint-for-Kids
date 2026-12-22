@@ -114,6 +114,7 @@ ActionType Input::GetUserAction() const
 		//[3] User clicks on the status bar
 		return STATUS;
 	}
+	return EMPTY;
 }
 /////////////////////////////////
 Input::~Input()

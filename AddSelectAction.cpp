@@ -15,7 +15,7 @@ void AddSelectAction::ReadActionParameters()
 	Output* pOut = pManager->GetOutput();
 	Input* pIn = pManager->GetInput();
 
-	pOut->PrintMessage("Selct Action: Click at any point to select");
+	pOut->PrintMessage("Select Action: Click at any point to select");
 
 	//Read the selected point and store in point P1
 	pIn->GetPointClicked(P1.x, P1.y);
@@ -34,7 +34,7 @@ void AddSelectAction::Execute() {
     if (Selecteditem == NULL) {
         // if the user click on the draw area the doesn't contain any figure 
         pManager->UnselectAll();
-        pOut->PrintMessage("No Selcted figures , All selected figures will be unselected now");
+        pOut->PrintMessage("No selected figures , All selected figures will be unselected now");
         return;
     }
 
@@ -51,11 +51,13 @@ void AddSelectAction::Execute() {
     // display the needed information on the status bar 
     int rectangleCount = 0, triangleCount = 0, circleCount = 0, hexagonCount = 0, squareCount = 0;
     int selecteditemsnum= 0;
+    CFigure* lastSelected = NULL; // the one to show if only one is selected
     string statusbar_content;
 
     for (int i = 0; i < pManager->getFigureCount(); ++i) {
         CFigure* fig = pManager->GetFigList()[i]; // i need here the figure list --> make a function to do this in cfigure class 
         if (fig->IsSelected()== true) {
+            lastSelected = fig;
             selecteditemsnum++;// i need also to get the name of each shape // i need somtging from each class i can compare 
             if (fig->GetFigureName() == HEXAGON) {
                 hexagonCount++;
@@ -69,7 +71,7 @@ void AddSelectAction::Execute() {
             if (fig->GetFigureName() == RECTANGLE) {
                 rectangleCount++;
             }
-            else {
+            if (fig->GetFigureName() == SQUARE) {
                 squareCount++;
             }
         }
@@ -77,9 +79,9 @@ void AddSelectAction::Execute() {
 
     // know the count and decide if the count is one show the shape info only and if the count is more than one show numbers 
     if (selecteditemsnum == 1) {
-        Selecteditem->PrintFigureInfo(pOut);  // Show the selected figure details 
+        lastSelected->PrintFigureInfo(pOut);  // Show the selected figure details 
     }
-    else {
+    else if (selecteditemsnum > 1) {
         // show the number of all the selected figures 
         statusbar_content= "The selected items with their count are : ";
         if (rectangleCount>0) 

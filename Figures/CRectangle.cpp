@@ -5,8 +5,11 @@ using namespace std;
 
 CRectangle::CRectangle(Point P1, Point P2, GfxInfo FigureGfxInfo):CFigure(FigureGfxInfo)
 {
-	Corner1 = P1;
-	Corner2 = P2;
+	// the user may click the corners in any order, so keep Corner1 top left
+	Corner1.x = (P1.x < P2.x) ? P1.x : P2.x;
+	Corner1.y = (P1.y < P2.y) ? P1.y : P2.y;
+	Corner2.x = (P1.x < P2.x) ? P2.x : P1.x;
+	Corner2.y = (P1.y < P2.y) ? P2.y : P1.y;
 }
 	
 
@@ -28,7 +31,7 @@ FigureName CRectangle::GetFigureName() const {
 }
 
 void CRectangle::PrintFigureInfo(Output* pOut) const {
-	string info = "This is a rectnagle with width  : (" + to_string(Corner2.y - Corner1.y) + " and length " + to_string(Corner2.x - Corner1.x);
+	string info = "This is a rectangle with width : " + to_string(Corner2.y - Corner1.y) + " and length " + to_string(Corner2.x - Corner1.x);
 	pOut->PrintMessage(info);
 }
 

@@ -29,11 +29,6 @@ void AddTriangleAction::ReadActionParameters()
 	pIn->GetPointClicked(P3.x, P3.y);
 	pOut->SetDrawColor(pIn, TriangleGfxInfo);
 
-	TriangleGfxInfo.isFilled = true;	//default is not filled
-	//get drawing, filling colors and pen width from the interface
-	//TriangleGfxInfo.DrawClr = pOut->getCrntDrawColor();
-	//TriangleGfxInfo.FillClr = pOut->getCrntFillColor();
-
 	pOut->ClearStatusBar();
 
 }

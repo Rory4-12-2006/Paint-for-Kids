@@ -27,6 +27,8 @@ ApplicationManager::ApplicationManager()
 	pIn = pOut->CreateInput();
 	
 	FigCount = 0;
+	SelectedFig = NULL;
+	Clipboard = NULL;
 		
 	//Create an array of figure pointers and set them to NULL		
 	for(int i=0; i<MaxFigCount; i++)
@@ -84,6 +86,14 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 			break;
 		
 		case STATUS:	//a click on the status bar ==> no action
+			return;
+
+		case EMPTY:
+		case DRAWING_AREA:
+			return;
+
+		default:	// the icons of my teammates' parts
+			pOut->PrintMessage("This action is not available in this version");
 			return;
 	}
 	
@@ -202,6 +212,7 @@ void ApplicationManager::ClearAll() {
 		delete FigList[i];
 		FigList[i] = NULL;
 	}
+	FigCount = 0; // the list is empty now
 }
 
 
