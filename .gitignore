@@ -1,0 +1,11 @@
+.vs/
+Debug/
+Release/
+x64/
+Mars Spa.*/
+*.user
+*.suo
+*.obj
+*.pdb
+*.exe
+*.ilk
